@@ -273,6 +273,7 @@ public class RachioImageServlet extends HttpServlet {
             return false;
         }
 
+        // Challenge over HTTPS when there is no usable authentication and anonymous access did not apply.
         if (secure) {
             response.setHeader("WWW-Authenticate", "Basic realm=\"openHAB\", charset=\"UTF-8\"");
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
